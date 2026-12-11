@@ -2,5 +2,5 @@
 
 use CodeIgniter\Router\RouteCollection;
 
-/** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
+$routes->get('/veiculo/(:num)', 'Home::detalhes/$1');
