@@ -29,13 +29,28 @@ class VeiculoModel extends Model
     protected bool $updateOnlyChanged = true;
     protected $useTimestamps = false;
 
-    public function getVeiculosComRelacionamentos()
+    public function getVeiculosComRelacionamentos(array $filtros = [])
     {
-        return $this->select('veiculos.*, marcas.nome AS marca_nome, categorias.nome AS categoria_nome')
+        $builder = $this->select('veiculos.*, marcas.nome AS marca_nome, categorias.nome AS categoria_nome')
             ->join('marcas', 'marcas.id = veiculos.marca_id')
-            ->join('categorias', 'categorias.id = veiculos.categoria_id')
-            ->orderBy('veiculos.id', 'DESC')
-            ->findAll();
+            ->join('categorias', 'categorias.id = veiculos.categoria_id');
+
+        if (!empty($filtros['busca'])) {
+            $builder->groupStart()
+                ->like('veiculos.modelo', $filtros['busca'])
+                ->orLike('marcas.nome', $filtros['busca'])
+                ->groupEnd();
+        }
+
+        if (!empty($filtros['marca_id'])) {
+            $builder->where('veiculos.marca_id', $filtros['marca_id']);
+        }
+
+        if (!empty($filtros['categoria_id'])) {
+            $builder->where('veiculos.categoria_id', $filtros['categoria_id']);
+        }
+
+        return $builder->orderBy('veiculos.id', 'DESC')->findAll();
     }
 
     public function getVeiculoDetalhes($id)

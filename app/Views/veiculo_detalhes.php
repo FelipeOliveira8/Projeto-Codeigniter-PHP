@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Carro Teste 1 - AutoMotors</title>
+        <title><?php echo esc($veiculo->marca_nome . ' ' . $veiculo->modelo) ?> - AutoMotors</title>
         <link rel="stylesheet" href="<?php echo base_url('style.css') ?>">
     </head>
     <body>
@@ -19,28 +19,34 @@
         <main class="app-main">
             <section class="dashboard-card detail-layout">
                 <div class="detail-media">
-                    <div class="vehicle-placeholder detail-placeholder">Sem Foto Disponível</div>
+                    <?php if (!empty($veiculo->imagem)) : ?>
+                        <img src="<?php echo base_url($veiculo->imagem) ?>" alt="<?php echo esc($veiculo->marca_nome . ' ' . $veiculo->modelo) ?>">
+                    <?php else : ?>
+                        <div class="vehicle-placeholder detail-placeholder">Sem Foto Disponível</div>
+                    <?php endif; ?>
                 </div>
 
                 <div class="detail-info">
-                    <span class="status-badge">Categoria 1</span>
-                    <p class="vehicle-brand">Marca Teste 1</p>
-                    <h1>Carro Teste 1</h1>
-                    <div class="detail-price">R$ 1.000,00</div>
+                    <span class="status-badge"><?php echo esc($veiculo->categoria_nome) ?></span>
+                    <p class="vehicle-brand"><?php echo esc($veiculo->marca_nome) ?></p>
+                    <h1><?php echo esc($veiculo->modelo) ?></h1>
+                    <div class="detail-price">R$ <?php echo number_format((float) $veiculo->preco, 2, ',', '.') ?></div>
 
                     <ul class="info-list detail-specs-grid">
-                        <li><strong>Ano:</strong> 2020</li>
-                        <li><strong>Quilometragem:</strong> 10.000 km</li>
-                        <li><strong>Combustível:</strong> Flex</li>
-                        <li><strong>Câmbio:</strong> Manual</li>
-                        <li><strong>Cor:</strong> Branco</li>
-                        <li><strong>Categoria:</strong> Categoria 1</li>
+                        <li><strong>Ano:</strong> <?php echo esc($veiculo->ano) ?></li>
+                        <li><strong>Quilometragem:</strong> <?php echo number_format((int) $veiculo->quilometragem, 0, ',', '.') ?> km</li>
+                        <li><strong>Combustível:</strong> <?php echo esc($veiculo->combustivel) ?></li>
+                        <li><strong>Câmbio:</strong> <?php echo esc($veiculo->cambio) ?></li>
+                        <li><strong>Cor:</strong> <?php echo esc($veiculo->cor) ?></li>
+                        <li><strong>Categoria:</strong> <?php echo esc($veiculo->categoria_nome) ?></li>
                     </ul>
 
-                    <div class="detail-description">
-                        <h3>Descrição do veículo</h3>
-                        <p>teste123</p>
-                    </div>
+                    <?php if (!empty($veiculo->descricao)) : ?>
+                        <div class="detail-description">
+                            <h3>Descrição do veículo</h3>
+                            <p><?php echo nl2br(esc($veiculo->descricao)) ?></p>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </section>
         </main>

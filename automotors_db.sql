@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Tempo de geração: 11/12/2026 às 06:22
+-- Tempo de geração: 11/12/2026 às 07:37
 -- Versão do servidor: 9.7.4
 -- Versão do PHP: 8.5.13
 
@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Banco de dados: `automotors_db`
 --
+CREATE DATABASE IF NOT EXISTS `automotors_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `automotors_db`;
 
 -- --------------------------------------------------------
 
@@ -32,7 +34,17 @@ CREATE TABLE IF NOT EXISTS `categorias` (
   `id` int NOT NULL AUTO_INCREMENT,
   `nome` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Despejando dados para a tabela `categorias`
+--
+
+INSERT INTO `categorias` (`id`, `nome`) VALUES
+(1, 'Hatch'),
+(2, 'Sedã'),
+(3, 'SUV'),
+(4, 'Picape');
 
 -- --------------------------------------------------------
 
@@ -45,7 +57,19 @@ CREATE TABLE IF NOT EXISTS `marcas` (
   `id` int NOT NULL AUTO_INCREMENT,
   `nome` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Despejando dados para a tabela `marcas`
+--
+
+INSERT INTO `marcas` (`id`, `nome`) VALUES
+(1, 'Volkswagen'),
+(2, 'Chevrolet'),
+(3, 'Toyota'),
+(4, 'Honda'),
+(5, 'Hyundai'),
+(6, 'Jeep');
 
 -- --------------------------------------------------------
 
@@ -85,7 +109,18 @@ CREATE TABLE IF NOT EXISTS `veiculos` (
   PRIMARY KEY (`id`),
   KEY `fk_veiculos_marca` (`marca_id`),
   KEY `fk_veiculos_categoria` (`categoria_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Despejando dados para a tabela `veiculos`
+--
+
+INSERT INTO `veiculos` (`id`, `marca_id`, `categoria_id`, `modelo`, `ano`, `preco`, `quilometragem`, `combustivel`, `cambio`, `cor`, `descricao`, `imagem`) VALUES
+(1, 1, 1, 'Golf 1.6 SR', 2001, 24900.00, 148000, 'Gasolina', 'Manual', 'Prata', 'Veículo revisado, ar-condicionado gelando, direção hidráulica, vidros e travas elétricas.', 'uploads/veiculos/1796783772_75ebd5b6674429b4392b.png'),
+(2, 3, 2, 'Corolla XEi 2.0', 2022, 128900.00, 34500, 'Flex', 'Automático', 'Branco', 'Único dono, todas as revisões feitas em concessionária, central multimídia e câmera de ré.', 'uploads/veiculos/1796783795_cbb2854459e2a34333c9.webp'),
+(3, 6, 3, 'Compass Longitude 1.3 Turbo', 2023, 149500.00, 21000, 'Flex', 'Automático', 'Cinza', 'Bancos em couro, painel digital, sensores de estacionamento e excelente estado de conservação.', 'uploads/veiculos/1796783732_b5080ba7ae6910fcd726.webp'),
+(4, 2, 4, 'S10 2.8 Diesel 4x4', 2021, 189000.00, 58000, 'Diesel', 'Automático', 'Preto', 'Tração 4x4, capota marítima, santo antônio, multimídia MyLink e pneus novos.', 'uploads/veiculos/1796783708_55a083f240a0c8061180.jpg'),
+(6, 5, 1, 'Hyundai HB20 1.0 TGDI Flex Platinum Safety', 2024, 99000.00, 12000, 'Flex', 'Manual', 'Cinza', 'Veículo em excelente estado de conservação, versão topo de linha com motor 1.0 turbo flex de 120 cv e câmbio automático de 6 marchas.', 'uploads/veiculos/1796784048_f9e2d4d587a1c9280d49.jpg');
 
 --
 -- Restrições para tabelas despejadas
