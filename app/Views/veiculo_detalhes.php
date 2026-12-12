@@ -12,6 +12,11 @@
                 <a href="<?php echo base_url('/') ?>" class="app-brand">AutoMotors</a>
                 <nav class="app-nav">
                     <a href="<?php echo base_url('/') ?>" class="btn btn-outline">Voltar aos anúncios</a>
+                    <?php if (service('session')->get('islogged')) : ?>
+                        <a href="<?php echo base_url('admin') ?>" class="btn btn-primary">Painel Admin</a>
+                    <?php else : ?>
+                        <a href="<?php echo base_url('login') ?>" class="btn btn-primary">Área Restrita</a>
+                    <?php endif; ?>
                 </nav>
             </div>
         </header>
